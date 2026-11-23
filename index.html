@@ -411,6 +411,24 @@ tr:last-child td{border-bottom:0}
 .pjrow .btn{padding:5px 10px;font-size:12px;flex:none}
 .pjrow>div{min-width:0;overflow-wrap:anywhere}
 .pjh{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pmlist{max-height:40vh;overflow:auto;display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--surface)}
+.pmrow{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px}
+.pmrow:hover{background:var(--surface-2)}
+.pmrow[hidden]{display:none!important}
+.pmrow input{width:18px;height:18px;flex:none}
+.pmrow .mini{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.kcard .khead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.kcard .khead h3{margin:0}.kcard .khead small{color:var(--muted)}
+.kcard .btn{padding:6px 11px;font-size:12.5px}
+.kbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.kbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
+.krows{display:grid;gap:2px}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:6px 2px;border-top:1px solid var(--line)}
+.krow small{grid-column:1/-1;color:var(--muted);font-size:11.5px}
+.stb{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.stb.ok{background:color-mix(in srgb,var(--green) 16%,var(--surface));color:var(--green-ink)}
+.stb.no{background:color-mix(in srgb,var(--amber) 18%,var(--surface));color:var(--amber-ink)}
 .pjb{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--blue) 14%,var(--surface));white-space:nowrap}
 .pjsearch{flex:1 1 180px;min-width:150px;max-width:300px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px}
 .pjsearch:focus{outline:2px solid color-mix(in srgb,var(--violet) 45%,transparent);outline-offset:1px}
@@ -578,7 +596,7 @@ tr:last-child td{border-bottom:0}
 #pcFotoPrev .pcmedia.cir img,#pcFotoPrev .pcmedia.cir .pcph{width:72px;height:72px;border-width:3px}
 #pcFotoPrev .pcmedia.cir .pcph svg{width:30px;height:30px}
 #pcFotoPrev .pcmedia.seg{width:96px;height:72px;aspect-ratio:auto;border-radius:10px}
-body.ro :is([data-act="newprog"],[data-act="edit"],[data-act="copyprog"],[data-act="toggledone"],[data-act="setstatus"],[data-act="lampir"],[data-act="addimg"],[data-act="addpdf"],[data-act="delfile"],[data-act="setcover"],[data-act="coveradj"],[data-act="seed"],[data-act="newguru"],[data-act="addpic"],[data-act="pjnew"],[data-act="pjbulk"],[data-act="pjedit"],[data-act="pjaddcap"],[data-act="pjeditcap"],[data-act="cutimgr"],[data-act="delcuti"],[data-act="pcnew"],[data-act="pcedit"]){display:none!important}
+body.ro :is([data-act="newprog"],[data-act="edit"],[data-act="copyprog"],[data-act="toggledone"],[data-act="setstatus"],[data-act="lampir"],[data-act="addimg"],[data-act="addpdf"],[data-act="delfile"],[data-act="pjmass"],[data-act="setcover"],[data-act="coveradj"],[data-act="seed"],[data-act="newguru"],[data-act="addpic"],[data-act="pjnew"],[data-act="pjbulk"],[data-act="pjedit"],[data-act="pjaddcap"],[data-act="pjeditcap"],[data-act="cutimgr"],[data-act="delcuti"],[data-act="pcnew"],[data-act="pcedit"]){display:none!important}
 body.ro #cfgForm .btns{display:none}
 body.ro #cfgForm :is(input,select){pointer-events:none;opacity:.7}
 body.ro .gcard,body.ro .gmem{cursor:default}
@@ -711,7 +729,7 @@ function api(body){
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()});
 }
 var RO_MSG='Akaun ini hanya boleh melihat. Guna kod sunting untuk mengubah data.';
-var RO_ACTS={newprog:1,edit:1,copyprog:1,toggledone:1,newday:1,setstatus:1,doc:1,lampir:1,addimg:1,addpdf:1,delfile:1,setcover:1,coveradj:1,cvsave:1,seed:1,newguru:1,editguru:1,addpic:1,pjnew:1,pjbulk:1,pjedit:1,pjaddcap:1,pjeditcap:1,cutimgr:1,delcuti:1,pcnew:1,pcedit:1,pcfotodel:1,gfotodel:1,formdel:1,pradd:1,prdel:1};
+var RO_ACTS={newprog:1,edit:1,copyprog:1,toggledone:1,newday:1,setstatus:1,doc:1,lampir:1,addimg:1,addpdf:1,delfile:1,pjmass:1,setcover:1,coveradj:1,cvsave:1,seed:1,newguru:1,editguru:1,addpic:1,pjnew:1,pjbulk:1,pjedit:1,pjaddcap:1,pjeditcap:1,cutimgr:1,delcuti:1,pcnew:1,pcedit:1,pcfotodel:1,gfotodel:1,formdel:1,pradd:1,prdel:1};
 var RO_QUIET={editguru:1,newday:1,doc:1};
 function roBlock(){toast(RO_MSG)}
 function chk(r){
@@ -1592,10 +1610,114 @@ function putMany(coll,rows){
   return api({action:'savemany',sheet:coll,rows:rows}).then(chk).catch(function(e){persistErr();load(true);throw e});
 }
 
+/* ---------- PAJSK lanjutan: mod pukal, slip transit, profil kelas ---------- */
+S.pjV='senarai';
+function pjKat(k){return (PJ_KAT.filter(function(x){return x[0]===k})[0]||['','Lain-lain'])[1]}
+function pjKelasKey(m,y){return String(pjRec(m,y).kelas||'').trim().toLowerCase()}
+function pjSlip(m){
+  var cy=curYear();
+  var ys=Object.keys(m.rekod||{}).map(Number).filter(function(y){var l=pjLevel(m,y);return l>=4&&l<=6}).sort();
+  if(ys.indexOf(cy)<0&&pjLevel(m,cy)>=4&&pjLevel(m,cy)<=6){ys.push(cy);ys.sort()}
+  var rows=[];
+  ys.forEach(function(y){var r=pjRec(m,y);
+    [['uni','Unit Beruniform'],['klb','Kelab / Persatuan'],['spt','Sukan / Permainan']].forEach(function(a){var f=PJ_FLD[a[0]];if(r[f[0]])rows.push({k:a[1],d:r[f[0]],y:y,h:r[f[1]]||'Ahli'})});
+    pjCap(r).slice().sort(function(a,b){return pjRank(b.peringkat)-pjRank(a.peringkat)}).forEach(function(c){rows.push({k:pjKat(c.kat),d:c.nama+(c.peringkat?' (Peringkat '+c.peringkat+')':''),y:y,h:c.hasil||'Penyertaan'})});
+  });
+  var n=Math.max(rows.length,6),body='';
+  for(var i=0;i<n;i++){var x=rows[i];body+='<tr><td style="width:6%;text-align:center">'+(i+1)+'</td><td style="width:22%">'+(x?esc(x.k):'&nbsp;')+'</td><td>'+(x?esc(x.d):'')+'</td><td style="width:9%;text-align:center">'+(x?x.y:'')+'</td><td style="width:22%">'+(x?esc(x.h):'')+'</td></tr>'}
+  var r0=pjRec(m,cy),lv=pjLevel(m,cy);
+  return '<div class="pg"><h1>SLIP REKOD PELIBATAN MURID (SEMENTARA)</h1><p class="psub">'+esc(BRAND.penuh)+'</p>'+
+   '<table><tr><th style="width:26%">Nama sekolah</th><td>'+esc(BRAND.penuh)+'</td></tr><tr><th>Nama murid</th><td><b>'+esc(m.nama)+'</b></td></tr><tr><th>Tahun / kelas ('+esc(cy)+')</th><td>'+(lv>=1&&lv<=6?'Tahun '+lv:'-')+(r0.kelas?' '+esc(String(r0.kelas).replace(/^\s*\d+\s*/,'')):'')+'</td></tr></table>'+
+   '<h2>Rekod pelibatan dan pencapaian</h2><table><thead><tr><th>Bil.</th><th>Kategori aktiviti</th><th>Perincian aktiviti</th><th>Tahun</th><th>Pencapaian / peranan</th></tr></thead><tbody>'+body+'</tbody></table>'+
+   '<h2>Catatan</h2><div style="border:.75pt solid #999;min-height:42pt;border-radius:3pt"></div>'+
+   '<div class="ttd"><div>Guru Kelas</div><div>Penyelaras PAJSK</div><div>Pengesahan sekolah (cop)</div></div>'+
+   '<p class="pfoot">Slip ini ialah rekod transit sekolah, bukan pengganti slip rasmi PAJSK. Dicetak pada '+esc(new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}))+'.</p></div>';
+}
+function pjPick(mode){
+  var y=curYear(),L=pjList();
+  if(!L.length){toast('Belum ada murid');return}
+  S.pm={mode:mode,t:'semua',k:'*'};
+  var ks=[],seen={};L.forEach(function(m){var k=String(pjRec(m,y).kelas||'').trim(),key=k.toLowerCase();if(!seen[key]){seen[key]=1;ks.push({k:key,n:k||'Tiada kelas'})}});
+  ks.sort(function(a,b){return (a.k===''?1:0)-(b.k===''?1:0)||a.n.localeCompare(b.n)});
+  var chip=function(a,v,l,on){return '<button type="button" class="fchip" data-act="pmf" data-a="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(l)+'</button>'};
+  var h='<div class="mh"><h2>'+(mode==='tambah'?'Tambah aktiviti beramai-ramai':'Cetak slip atau profil PAJSK')+'</h2><button type="button" class="mx" data-act="close" aria-label="Tutup">×</button></div><div class="mb">'+
+   '<div style="grid-column:1/-1"><p style="color:var(--muted);font-size:13px;margin:0 0 8px">'+(mode==='tambah'?'1. Pilih murid. 2. Isi butiran sekali, ia ditambah kepada semua murid yang ditanda.':'Pilih murid yang mahu dicetak (seorang, beberapa orang atau seluruh kelas).')+'</p>'+
+   '<div class="filters" role="group" aria-label="Tapis tahun">'+chip('t','semua','Semua tahun',true)+chip('t','4','Tahun 4',false)+chip('t','5','Tahun 5',false)+chip('t','6','Tahun 6',false)+'</div>'+
+   '<div class="filters" role="group" aria-label="Tapis kelas" style="margin-top:6px">'+chip('k','*','Semua kelas',true)+ks.map(function(k){return chip('k',k.k,k.n,false)}).join('')+'</div>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 6px"><input id="pmq" type="search" class="pjsearch" placeholder="Cari nama murid" aria-label="Cari nama murid" style="flex:1;min-width:140px"><button type="button" class="btn" data-act="pmall">Pilih semua dipaparkan</button><button type="button" class="btn" data-act="pmnone">Kosongkan</button></div>'+
+   '<div class="pmlist" id="pmList">'+L.map(function(m){var r=pjRec(m,y);return '<label class="pmrow" data-lv="'+pjLevel(m,y)+'" data-k="'+esc(pjKelasKey(m,y))+'" data-n="'+esc(String(m.nama).toLowerCase())+'"><input type="checkbox" name="pmid" value="'+esc(m.id)+'"><span>'+esc(m.nama)+'</span><span class="mini">Tahun '+pjLevel(m,y)+(r.kelas?' · '+esc(r.kelas):'')+'</span></label>'}).join('')+'</div>'+
+   '<p id="pmCount" style="margin:6px 0 0;font-size:13px"><b>0</b> murid dipilih</p></div>';
+  if(mode==='tambah'){
+    h+='<label>Program / pertandingan<input name="nama" required maxlength="120" list="pjPrg" autocomplete="off"></label>'+
+     '<label>Kategori<select name="kat">'+PJ_KAT.map(function(k){return '<option value="'+k[0]+'"'+(k[0]==='spt'?' selected':'')+'>'+esc(k[1])+'</option>'}).join('')+'</select></label>'+
+     '<label>Peringkat<select name="peringkat">'+PJ_PERINGKAT.map(function(p){return '<option>'+esc(p)+'</option>'}).join('')+'</select></label>'+
+     '<label>Pencapaian<input name="hasil" required maxlength="60" list="pjCapai" value="Penyertaan" autocomplete="off"></label>'+
+     pjDL('pjPrg',yearProgs().map(function(p){return p.nama}))+pjDL('pjCapai',PJ_CAPAI)+'</div><div class="mf"><button type="button" class="btn" data-act="close">Batal</button><button class="btn pri" type="submit">Tambah kepada murid terpilih</button></div>';
+    openModal('<form id="pmForm">'+h+'</form>');
+  }else{
+    h+='</div><div class="mf"><button type="button" class="btn" data-act="close">Batal</button><button type="button" class="btn" data-act="pmprofil">Cetak profil PAJSK</button><button type="button" class="btn pri" data-act="pmslip">Cetak slip rekod sementara</button></div>';
+    openModal('<div>'+h+'</div>');
+  }
+}
+function pmRows(){return Array.prototype.slice.call(document.querySelectorAll('#pmList .pmrow'))}
+function pmCount(){var n=document.querySelectorAll('#pmList input:checked').length,c=document.getElementById('pmCount');if(c)c.innerHTML='<b>'+n+'</b> murid dipilih'}
+function pmApply(){
+  var q=((document.getElementById('pmq')||{}).value||'').trim().toLowerCase();
+  pmRows().forEach(function(r){
+    var ok=(S.pm.t==='semua'||r.dataset.lv===S.pm.t)&&(S.pm.k==='*'||r.dataset.k===S.pm.k)&&(!q||r.dataset.n.indexOf(q)>=0);
+    r.hidden=!ok;if(!ok)r.querySelector('input').checked=false;
+  });
+  document.querySelectorAll('[data-act="pmf"]').forEach(function(b){b.setAttribute('aria-pressed',String(S.pm[b.dataset.a]===b.dataset.v))});
+  pmCount();
+}
+function pmSel(){return Array.prototype.slice.call(document.querySelectorAll('#pmList input:checked')).map(function(i){return pjBy(i.value)}).filter(Boolean)}
+function pmSave(f){
+  var sel=pmSel(),y=curYear();
+  if(!sel.length){toast('Pilih sekurang-kurangnya seorang murid');return}
+  if(sel.length>300){toast('Maksimum 300 murid sekali gus');return}
+  var o={nama:f.elements.nama.value.trim(),kat:f.elements.kat.value,peringkat:f.elements.peringkat.value,hasil:f.elements.hasil.value.trim()};
+  if(!o.nama||!o.hasil){toast('Isi nama program dan pencapaian');return}
+  var rows=[],skip=0,same=function(c){return String(c.nama||'').trim().toLowerCase()===o.nama.toLowerCase()&&c.kat===o.kat&&c.peringkat===o.peringkat&&String(c.hasil||'').trim().toLowerCase()===o.hasil.toLowerCase()};
+  sel.forEach(function(m,i){
+    var rekod=Object.assign({},m.rekod||{}),cur=Object.assign({},rekod[y]||{}),L=pjCap(cur).slice();
+    if(L.some(same)){skip++;return}
+    L.push({id:newId('c')+i,nama:o.nama,kat:o.kat,peringkat:o.peringkat,hasil:o.hasil});cur.capai=L;rekod[y]=cur;
+    rows.push({id:m.id,data:{nama:m.nama,mula:m.mula,rekod:rekod,jantina:m.jantina||''}});
+  });
+  if(!rows.length){toast('Semua murid terpilih sudah mempunyai rekod ini');return}
+  putMany('pajsk',rows).then(function(){closeModal();toast(rows.length+' murid dikemas kini'+(skip?', '+skip+' sudah ada rekod ini':''))});
+}
+function pjKelasView(list,y){
+  var G={},order=[];
+  list.forEach(function(m){var k=pjKelasKey(m,y);if(!G[k]){G[k]={n:String(pjRec(m,y).kelas||'').trim()||'Tiada kelas',k:k,L:[]};order.push(k)}G[k].L.push(m)});
+  order.sort(function(a,b){return (a===''?1:0)-(b===''?1:0)||G[a].n.localeCompare(G[b].n)});
+  var miss=function(r){var a=[];if(!r.uni)a.push('beruniform');if(!r.klb)a.push('kelab');if(!r.spt)a.push('sukan');return a};
+  return '<div class="kgrid">'+order.map(function(k){
+    var g=G[k],ok=g.L.filter(function(m){return pjLengkap(pjRec(m,y))}).length,pct=Math.round(ok*100/g.L.length);
+    return '<section class="card kcard"><div class="khead"><div><h3>'+esc(g.n)+'</h3><small>'+ok+' / '+g.L.length+' murid sudah lengkap</small></div>'+
+     '<div class="btns"><button class="btn" data-act="pjkp" data-k="'+esc(k)+'" data-m="slip">Cetak slip</button><button class="btn" data-act="pjkp" data-k="'+esc(k)+'" data-m="profil">Cetak profil</button></div></div>'+
+     '<div class="kbar" role="img" aria-label="'+pct+' peratus lengkap"><i style="width:'+pct+'%"></i></div>'+
+     '<div class="krows">'+g.L.map(function(m){var r=pjRec(m,y),mi=miss(r),nc=pjCap(r).length;
+       return '<div class="krow"><button class="pjname" data-act="pjopen" data-id="'+esc(m.id)+'">'+esc(m.nama)+'</button>'+
+        (mi.length?'<span class="stb no">Belum lengkap</span><small>Belum: '+mi.join(', ')+'</small>':'<span class="stb ok">Ada rekod</span><small>'+nc+' pencapaian</small>')+'</div>'}).join('')+'</div></section>'}).join('')+'</div>';
+}
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-act="pmf"],[data-act="pmall"],[data-act="pmnone"],[data-act="pmslip"],[data-act="pmprofil"]');if(!b||!S.pm)return;
+    var a=b.dataset.act;
+    if(a==='pmf'){S.pm[b.dataset.a]=b.dataset.v;pmApply()}
+    else if(a==='pmall'){pmRows().forEach(function(r){if(!r.hidden)r.querySelector('input').checked=true});pmCount()}
+    else if(a==='pmnone'){pmRows().forEach(function(r){r.querySelector('input').checked=false});pmCount()}
+    else{var sel=pmSel();if(!sel.length){toast('Pilih sekurang-kurangnya seorang murid');return}printHtml(sel.map(a==='pmslip'?pjSlip:pjProfil).join(''))}
+  });
+  document.addEventListener('input',function(e){if(e.target.id==='pmq'&&S.pm)pmApply()});
+  document.addEventListener('change',function(e){if(e.target.name==='pmid')pmCount()});
+})();
+
 function vPajsk(){
   var y=curYear();
   var head='<div class="pagehead"><div><h1>PAJSK</h1><p>Penglibatan murid Tahun 4 hingga 6 dalam unit beruniform, kelab dan sukan, tahun '+esc(y)+'</p></div>'+
-   (S.pajskOff?'':'<div class="btns"><button class="btn" data-act="pjprintall">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak semua</button><button class="btn" data-act="pjbulk">'+svg('<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>')+'Tampal senarai</button><button class="btn pri" data-act="pjnew">'+svg('<path d="M12 5v14M5 12h14"/>')+'Murid baharu</button></div>')+'</div>';
+   (S.pajskOff?'':'<div class="btns"><button class="btn" data-act="pjmass">'+svg('<path d="M16 11a4 4 0 1 0-8 0M3 20c0-3 3-5 6-5M21 20c0-3-3-5-6-5M12 14v6M9 17h6"/>')+'Tambah beramai</button><button class="btn" data-act="pjpick">'+svg('<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>')+'Slip / profil</button><button class="btn" data-act="pjprintall">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak semua</button><button class="btn" data-act="pjbulk">'+svg('<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>')+'Tampal senarai</button><button class="btn pri" data-act="pjnew">'+svg('<path d="M12 5v14M5 12h14"/>')+'Murid baharu</button></div>')+'</div>';
   if(S.pajskOff)return head+'<div class="card empty"><h3>Apps Script perlu dikemas kini</h3><p>Helaian PAJSK belum wujud kerana Code.gs versi lama masih digunakan. Tampal Code.gs versi baharu, simpan, kemudian Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.</p></div>';
   var all=pjList();
   if(!all.length)return head+'<div class="card empty"><h3>Belum ada murid dalam PAJSK tahun '+esc(y)+'</h3><p>Tambah murid Tahun 4 hingga 6 satu demi satu, atau tampal senarai nama sekelas sekali gus. Kemudian isi unit beruniform, kelab, sukan dan pencapaian setiap murid.</p><div class="btns"><button class="btn pri" data-act="pjbulk">Tampal senarai murid</button><button class="btn" data-act="pjnew">Murid baharu</button></div></div>';
@@ -1619,7 +1741,8 @@ function vPajsk(){
    '</section>'+
    '<div class="filters">'+chips.map(function(c){return '<button class="fchip" data-act="pjfilter" data-v="'+c[0]+'" aria-pressed="'+(lv===c[0])+'">'+esc(c[1])+(c[0]==='belum'?' ('+(all.length-lengkap)+')':'')+'</button>'}).join('')+
    '<input class="pjsearch" id="pjq" type="search" placeholder="Cari nama, kelas atau unit" aria-label="Cari murid PAJSK" value="'+esc(S.pjQ)+'"></div>'+
-   (list.length?'<div class="card tablewrap"><table class="mtab pjtab"><thead><tr><th>Nama</th><th>Tahun</th><th>Beruniform</th><th>Kelab</th><th>Sukan</th><th>Pencapaian</th></tr></thead><tbody>'+list.map(function(m){
+   '<div class="filters" role="group" aria-label="Jenis paparan"><button class="fchip" data-act="pjview" data-v="senarai" aria-pressed="'+(S.pjV!=='kelas')+'">Paparan senarai</button><button class="fchip" data-act="pjview" data-v="kelas" aria-pressed="'+(S.pjV==='kelas')+'">Profil kelas</button></div>'+
+   (S.pjV==='kelas'?(list.length?pjKelasView(list,y):'<div class="card empty"><h3>Tiada murid sepadan</h3><p>Cuba tukar penapis atau kata carian.</p></div>'):list.length?'<div class="card tablewrap"><table class="mtab pjtab"><thead><tr><th>Nama</th><th>Tahun</th><th>Beruniform</th><th>Kelab</th><th>Sukan</th><th>Pencapaian</th></tr></thead><tbody>'+list.map(function(m){
      var r=pjRec(m,y),top=pjTop(r);
      return '<tr><td class="wrap"><button class="pjname" data-act="pjopen" data-id="'+esc(m.id)+'">'+esc(m.nama)+'</button></td><td class="wrap">Tahun '+pjLevel(m,y)+(r.kelas?'<span class="mini">'+esc(r.kelas)+'</span>':'')+'</td><td class="wrap">'+cell(r.uni,r.jUni)+'</td><td class="wrap">'+cell(r.klb,r.jKlb)+'</td><td class="wrap">'+cell(r.spt,r.jSpt)+'</td><td>'+(pjCap(r).length?'<b>'+pjCap(r).length+'</b>'+(top>=0?' <span class="pjb">'+esc(PJ_PERINGKAT[top])+'</span>':''):'<span style="color:var(--muted)">-</span>')+'</td></tr>'}).join('')+'</tbody></table></div>':
     '<div class="card empty"><h3>Tiada murid sepadan</h3><p>Cuba tukar penapis atau kata carian.</p></div>')+
@@ -2180,6 +2303,10 @@ document.addEventListener('click',function(e){
   else if(a==='seed')seed();
   else if(a==='pjnew')pjForm();
   else if(a==='pjbulk')pjBulk();
+  else if(a==='pjmass')pjPick('tambah');
+  else if(a==='pjpick')pjPick('cetak');
+  else if(a==='pjview'){S.pjV=t.dataset.v;render()}
+  else if(a==='pjkp'){var kk=t.dataset.k,yy=curYear(),kl=pjList().filter(function(m){return pjKelasKey(m,yy)===kk});if(!kl.length)toast('Tiada murid dalam kelas ini');else printHtml(kl.map(t.dataset.m==='slip'?pjSlip:pjProfil).join(''))}
   else if(a==='pcnew')pcForm();
   else if(a==='pcopen')pcDetail(id);
   else if(a==='pcedit'){var pcx=pcBy(id);if(pcx){closeModal();pcForm(pcx)}}
@@ -2273,6 +2400,7 @@ document.addEventListener('change',function(e){
 document.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,v={};
   if(f.id==='frm'){new FormData(f).forEach(function(x,k){v[k]=typeof x==='string'?x.trim():x});if(S.form)S.form.onSave(v)}
+  else if(f.id==='pmForm')pmSave(f);
   else if(f.id==='namaForm'){var nv=f.elements.nama.value.trim();if(!nv)return;try{localStorage.setItem('kokum.nama',nv)}catch(x){}closeModal();toast('Nama disimpan');if(S.page==='tetapan')render()}
   else if(f.id==='kodForm'){var kv=f.elements.kod.value.trim();try{localStorage.setItem(KEY,kv)}catch(x){}closeModal();load()}
   else if(f.id==='cutiForm'){
