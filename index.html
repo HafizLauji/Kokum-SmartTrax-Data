@@ -596,7 +596,7 @@ tr:last-child td{border-bottom:0}
 #pcFotoPrev .pcmedia.cir img,#pcFotoPrev .pcmedia.cir .pcph{width:72px;height:72px;border-width:3px}
 #pcFotoPrev .pcmedia.cir .pcph svg{width:30px;height:30px}
 #pcFotoPrev .pcmedia.seg{width:96px;height:72px;aspect-ratio:auto;border-radius:10px}
-body.ro :is([data-act="newprog"],[data-act="edit"],[data-act="copyprog"],[data-act="toggledone"],[data-act="setstatus"],[data-act="lampir"],[data-act="addimg"],[data-act="addpdf"],[data-act="delfile"],[data-act="pjmass"],[data-act="setcover"],[data-act="coveradj"],[data-act="seed"],[data-act="newguru"],[data-act="addpic"],[data-act="pjnew"],[data-act="pjbulk"],[data-act="pjedit"],[data-act="pjaddcap"],[data-act="pjeditcap"],[data-act="cutimgr"],[data-act="delcuti"],[data-act="pcnew"],[data-act="pcedit"]){display:none!important}
+body.ro :is([data-act="sesi"],[data-act="newprog"],[data-act="edit"],[data-act="copyprog"],[data-act="toggledone"],[data-act="setstatus"],[data-act="lampir"],[data-act="addimg"],[data-act="addpdf"],[data-act="delfile"],[data-act="pjmass"],[data-act="setcover"],[data-act="coveradj"],[data-act="seed"],[data-act="newguru"],[data-act="addpic"],[data-act="pjnew"],[data-act="pjbulk"],[data-act="pjedit"],[data-act="pjaddcap"],[data-act="pjeditcap"],[data-act="cutimgr"],[data-act="delcuti"],[data-act="pcnew"],[data-act="pcedit"]){display:none!important}
 body.ro #cfgForm .btns{display:none}
 body.ro #cfgForm :is(input,select){pointer-events:none;opacity:.7}
 body.ro .gcard,body.ro .gmem{cursor:default}
@@ -729,7 +729,7 @@ function api(body){
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()});
 }
 var RO_MSG='Akaun ini hanya boleh melihat. Guna kod sunting untuk mengubah data.';
-var RO_ACTS={newprog:1,edit:1,copyprog:1,toggledone:1,newday:1,setstatus:1,doc:1,lampir:1,addimg:1,addpdf:1,delfile:1,pjmass:1,setcover:1,coveradj:1,cvsave:1,seed:1,newguru:1,editguru:1,addpic:1,pjnew:1,pjbulk:1,pjedit:1,pjaddcap:1,pjeditcap:1,cutimgr:1,delcuti:1,pcnew:1,pcedit:1,pcfotodel:1,gfotodel:1,formdel:1,pradd:1,prdel:1};
+var RO_ACTS={sesi:1,newprog:1,edit:1,copyprog:1,toggledone:1,newday:1,setstatus:1,doc:1,lampir:1,addimg:1,addpdf:1,delfile:1,pjmass:1,setcover:1,coveradj:1,cvsave:1,seed:1,newguru:1,editguru:1,addpic:1,pjnew:1,pjbulk:1,pjedit:1,pjaddcap:1,pjeditcap:1,cutimgr:1,delcuti:1,pcnew:1,pcedit:1,pcfotodel:1,gfotodel:1,formdel:1,pradd:1,prdel:1};
 var RO_QUIET={editguru:1,newday:1,doc:1};
 function roBlock(){toast(RO_MSG)}
 function chk(r){
@@ -1564,9 +1564,9 @@ function pjRec(m,y){var r=m&&m.rekod&&m.rekod[y];return r&&typeof r==='object'?r
 function pjCap(r){return Array.isArray(r.capai)?r.capai:[]}
 function pjRank(p){var i=PJ_PERINGKAT.indexOf(p);return i<0?-1:i}
 function pjLengkap(r){return !!(r.uni&&r.klb&&r.spt)}
-function pjList(){
-  var y=curYear();
-  return S.pajsk.filter(function(m){var l=pjLevel(m,y);return +m.mula>0&&l>=4&&l<=6}).sort(function(a,b){
+function pjList(lo){
+  var y=curYear();lo=lo||4;
+  return S.pajsk.filter(function(m){var l=pjLevel(m,y);return +m.mula>0&&l>=lo&&l<=6}).sort(function(a,b){
     var d=pjLevel(a,y)-pjLevel(b,y);if(d)return d;
     var k=String(pjRec(a,y).kelas||'').localeCompare(String(pjRec(b,y).kelas||''));if(k)return k;
     return String(a.nama).localeCompare(String(b.nama))});
@@ -1716,33 +1716,33 @@ function pjKelasView(list,y){
 
 function vPajsk(){
   var y=curYear();
-  var head='<div class="pagehead"><div><h1>PAJSK</h1><p>Penglibatan murid Tahun 4 hingga 6 dalam unit beruniform, kelab dan sukan, tahun '+esc(y)+'</p></div>'+
-   (S.pajskOff?'':'<div class="btns"><button class="btn" data-act="pjmass">'+svg('<path d="M16 11a4 4 0 1 0-8 0M3 20c0-3 3-5 6-5M21 20c0-3-3-5-6-5M12 14v6M9 17h6"/>')+'Tambah beramai</button><button class="btn" data-act="pjpick">'+svg('<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>')+'Slip / profil</button><button class="btn" data-act="pjprintall">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak semua</button><button class="btn" data-act="pjbulk">'+svg('<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>')+'Tampal senarai</button><button class="btn pri" data-act="pjnew">'+svg('<path d="M12 5v14M5 12h14"/>')+'Murid baharu</button></div>')+'</div>';
+  var head='<div class="pagehead"><div><h1>PAJSK</h1><p>Murid Tahun 3 hingga 6 dalam unit beruniform, kelab dan sukan, tahun '+esc(y)+'. Rekod PAJSK bermula Tahun 4.</p></div>'+
+   (S.pajskOff?'':'<div class="btns"><button class="btn" data-act="sesi">'+svg('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>')+'Sesi baharu</button><button class="btn" data-act="pjmass">'+svg('<path d="M16 11a4 4 0 1 0-8 0M3 20c0-3 3-5 6-5M21 20c0-3-3-5-6-5M12 14v6M9 17h6"/>')+'Tambah beramai</button><button class="btn" data-act="pjpick">'+svg('<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>')+'Slip / profil</button><button class="btn" data-act="pjprintall">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak semua</button><button class="btn" data-act="pjbulk">'+svg('<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>')+'Tampal senarai</button><button class="btn pri" data-act="pjnew">'+svg('<path d="M12 5v14M5 12h14"/>')+'Murid baharu</button></div>')+'</div>';
   if(S.pajskOff)return head+'<div class="card empty"><h3>Apps Script perlu dikemas kini</h3><p>Helaian PAJSK belum wujud kerana Code.gs versi lama masih digunakan. Tampal Code.gs versi baharu, simpan, kemudian Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.</p></div>';
-  var all=pjList();
-  if(!all.length)return head+'<div class="card empty"><h3>Belum ada murid dalam PAJSK tahun '+esc(y)+'</h3><p>Tambah murid Tahun 4 hingga 6 satu demi satu, atau tampal senarai nama sekelas sekali gus. Kemudian isi unit beruniform, kelab, sukan dan pencapaian setiap murid.</p><div class="btns"><button class="btn pri" data-act="pjbulk">Tampal senarai murid</button><button class="btn" data-act="pjnew">Murid baharu</button></div></div>';
+  var all=pjList(3),all46=pjList(4);
+  if(!all.length)return head+'<div class="card empty"><h3>Belum ada murid dalam PAJSK tahun '+esc(y)+'</h3><p>Tambah murid Tahun 3 hingga 6 satu demi satu, atau tampal senarai nama sekelas sekali gus. Kemudian isi unit beruniform, kelab, sukan dan pencapaian setiap murid.</p><div class="btns"><button class="btn pri" data-act="pjbulk">Tampal senarai murid</button><button class="btn" data-act="pjnew">Murid baharu</button></div></div>';
   var q=S.pjQ.trim().toLowerCase(),lv=S.pjT;
   var list=all.filter(function(m){
     var r=pjRec(m,y);
-    if(lv==='4'||lv==='5'||lv==='6'){if(String(pjLevel(m,y))!==lv)return false}
+    if(lv==='3'||lv==='4'||lv==='5'||lv==='6'){if(String(pjLevel(m,y))!==lv)return false}
     else if(lv==='belum'){if(pjLengkap(r))return false}
     if(q&&(m.nama+' '+(r.kelas||'')+' '+(r.uni||'')+' '+(r.klb||'')+' '+(r.spt||'')).toLowerCase().indexOf(q)<0)return false;
     return true});
   var cnt=[0,0,0,0,0,0,0],lengkap=0,jumC=0,tinggi=0;
-  all.forEach(function(m){var r=pjRec(m,y);cnt[pjLevel(m,y)]++;if(pjLengkap(r))lengkap++;jumC+=pjCap(r).length;pjCap(r).forEach(function(c){if(pjRank(c.peringkat)>=3)tinggi++})});
+  all.forEach(function(m){var r=pjRec(m,y);cnt[pjLevel(m,y)]++;if(pjLengkap(r))lengkap++;if(pjLevel(m,y)>=4){jumC+=pjCap(r).length;pjCap(r).forEach(function(c){if(pjRank(c.peringkat)>=3)tinggi++})}});
   var stat=function(col,ci,ic,n,l,sub){return '<div class="stat" style="--c:var(--'+col+');--ci:var(--'+ci+')"><div class="ic">'+svg(ic)+'</div><div><b>'+n+'</b><span>'+l+'</span><small>'+sub+'</small></div></div>'};
-  var chips=[['semua','Semua'],['4','Tahun 4'],['5','Tahun 5'],['6','Tahun 6'],['belum','Belum lengkap']];
+  var chips=[['semua','Semua'],['3','Tahun 3'],['4','Tahun 4'],['5','Tahun 5'],['6','Tahun 6'],['belum','Belum lengkap']];
   var cell=function(n,j){return n?'<b>'+esc(n)+'</b>'+(j?'<span class="mini">'+esc(j)+'</span>':''):'<span class="miss">Belum diisi</span>'};
   return head+
    '<section class="pstats">'+
-    stat('violet','violet-ink',NAVICON.warga,all.length,'Murid PAJSK','Tahun 4: '+cnt[4]+' · Tahun 5: '+cnt[5]+' · Tahun 6: '+cnt[6])+
+    stat('violet','violet-ink',NAVICON.warga,all46.length,'Murid PAJSK','Tahun 4: '+cnt[4]+' · Tahun 5: '+cnt[5]+' · Tahun 6: '+cnt[6]+(cnt[3]?' · + '+cnt[3]+' murid Tahun 3 (kokum sahaja)':''))+
     stat('green','green-ink','<path d="m5 12 5 5 9-10"/>',lengkap+' / '+all.length,'Rekod lengkap','Ada unit beruniform, kelab dan sukan')+
     stat('amber','amber-ink',NAVICON.pajsk,jumC,'Pencapaian direkod',tinggi+' peringkat negeri ke atas')+
    '</section>'+
    '<div class="filters">'+chips.map(function(c){return '<button class="fchip" data-act="pjfilter" data-v="'+c[0]+'" aria-pressed="'+(lv===c[0])+'">'+esc(c[1])+(c[0]==='belum'?' ('+(all.length-lengkap)+')':'')+'</button>'}).join('')+
    '<input class="pjsearch" id="pjq" type="search" placeholder="Cari nama, kelas atau unit" aria-label="Cari murid PAJSK" value="'+esc(S.pjQ)+'"></div>'+
    '<div class="filters" role="group" aria-label="Jenis paparan"><button class="fchip" data-act="pjview" data-v="senarai" aria-pressed="'+(S.pjV!=='kelas')+'">Paparan senarai</button><button class="fchip" data-act="pjview" data-v="kelas" aria-pressed="'+(S.pjV==='kelas')+'">Profil kelas</button></div>'+
-   (S.pjV==='kelas'?(list.length?pjKelasView(list,y):'<div class="card empty"><h3>Tiada murid sepadan</h3><p>Cuba tukar penapis atau kata carian.</p></div>'):list.length?'<div class="card tablewrap"><table class="mtab pjtab"><thead><tr><th>Nama</th><th>Tahun</th><th>Beruniform</th><th>Kelab</th><th>Sukan</th><th>Pencapaian</th></tr></thead><tbody>'+list.map(function(m){
+   (S.pjV==='kelas'?(list.filter(function(m){return pjLevel(m,y)>=4}).length?pjKelasView(list.filter(function(m){return pjLevel(m,y)>=4}),y):'<div class="card empty"><h3>Tiada murid sepadan</h3><p>Cuba tukar penapis atau kata carian.</p></div>'):list.length?'<div class="card tablewrap"><table class="mtab pjtab"><thead><tr><th>Nama</th><th>Tahun</th><th>Beruniform</th><th>Kelab</th><th>Sukan</th><th>Pencapaian</th></tr></thead><tbody>'+list.map(function(m){
      var r=pjRec(m,y),top=pjTop(r);
      return '<tr><td class="wrap"><button class="pjname" data-act="pjopen" data-id="'+esc(m.id)+'">'+esc(m.nama)+'</button></td><td class="wrap">Tahun '+pjLevel(m,y)+(r.kelas?'<span class="mini">'+esc(r.kelas)+'</span>':'')+'</td><td class="wrap">'+cell(r.uni,r.jUni)+'</td><td class="wrap">'+cell(r.klb,r.jKlb)+'</td><td class="wrap">'+cell(r.spt,r.jSpt)+'</td><td>'+(pjCap(r).length?'<b>'+pjCap(r).length+'</b>'+(top>=0?' <span class="pjb">'+esc(PJ_PERINGKAT[top])+'</span>':''):'<span style="color:var(--muted)">-</span>')+'</td></tr>'}).join('')+'</tbody></table></div>':
     '<div class="card empty"><h3>Tiada murid sepadan</h3><p>Cuba tukar penapis atau kata carian.</p></div>')+
@@ -1757,9 +1757,9 @@ function pjExtra(){return pjDL('pjUni',pjOpts('uni'))+pjDL('pjKlb',pjOpts('klb')
 function pjForm(m){
   m=m||{};var isNew=!m.id,y=curYear(),r=pjRec(m,y),pre=false;
   if(!isNew&&!r.uni&&!r.klb&&!r.spt){var pv=pjRec(m,y-1);if(pv.uni||pv.klb||pv.spt){r=Object.assign({},r,{uni:pv.uni,jUni:pv.jUni,klb:pv.klb,jKlb:pv.jKlb,spt:pv.spt,jSpt:pv.jSpt});pre=true}}
-  var lv=isNew?(['4','5','6'].indexOf(S.pjT)>=0?+S.pjT:4):pjLevel(m,y);
+  var lv=isNew?(['3','4','5','6'].indexOf(S.pjT)>=0?+S.pjT:4):pjLevel(m,y);
   openForm({title:isNew?'Murid baharu':'Sunting maklumat murid',values:Object.assign({nama:m.nama||'',tahun:lv,kelas:r.kelas||'',jantina:m.jantina||''},r),
-   fields:[{k:'nama',l:'Nama murid',req:1,full:1},{k:'tahun',l:'Tahun (tahun '+y+')',t:'select',o:[[4,'Tahun 4'],[5,'Tahun 5'],[6,'Tahun 6']]},{k:'kelas',l:'Kelas'},{k:'jantina',l:'Jantina',t:'select',o:[['','Belum diisi'],['L','Lelaki'],['P','Perempuan']]},
+   fields:[{k:'nama',l:'Nama murid',req:1,full:1},{k:'tahun',l:'Tahun (tahun '+y+')',t:'select',o:[[3,'Tahun 3 (kokum sahaja)'],[4,'Tahun 4'],[5,'Tahun 5'],[6,'Tahun 6']]},{k:'kelas',l:'Kelas'},{k:'jantina',l:'Jantina',t:'select',o:[['','Belum diisi'],['L','Lelaki'],['P','Perempuan']]},
     {k:'uni',l:'Unit beruniform',list:'pjUni'},{k:'jUni',l:'Jawatan dalam unit beruniform',list:'pjJaw'},
     {k:'klb',l:'Kelab / persatuan',list:'pjKlb'},{k:'jKlb',l:'Jawatan dalam kelab',list:'pjJaw'},
     {k:'spt',l:'Sukan / permainan',list:'pjSpt'},{k:'jSpt',l:'Jawatan dalam sukan',list:'pjJaw'}],
@@ -1787,6 +1787,7 @@ function pjDetail(id){
    (cap.length?cap.map(function(c){return '<div class="pjrow"><div><b>'+esc(c.nama)+'</b><small>'+esc((PJ_KAT.filter(function(k){return k[0]===c.kat})[0]||['','Lain-lain'])[1])+'</small></div><div style="text-align:right;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pjb">'+esc(c.peringkat)+'</span><b>'+esc(c.hasil)+'</b><button class="btn" data-act="pjeditcap" data-id="'+esc(m.id)+'" data-c="'+esc(c.id)+'">Sunting</button></div></div>'}).join(''):'<p style="color:var(--muted);font-size:13px;padding:8px 0">Belum ada pencapaian direkod untuk tahun ini.</p>')+
    (other?'<div class="pjh">Tahun lain</div>'+other:'')+'</div></div>'+
    '<div class="mf"><button type="button" class="btn" data-act="close">Tutup</button><button type="button" class="btn" data-act="pjprint" data-id="'+esc(m.id)+'">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak profil</button><button type="button" class="btn" data-act="pjedit" data-id="'+esc(m.id)+'">Sunting maklumat</button><button type="button" class="btn pri" data-act="pjaddcap" data-id="'+esc(m.id)+'">'+svg('<path d="M12 5v14M5 12h14"/>')+'Tambah pencapaian</button></div>');
+  if(lv<4){var pdm=$('#modal');if(pdm){['pjprint','pjaddcap'].forEach(function(a){var b=pdm.querySelector('[data-act="'+a+'"]');if(b)b.remove()});pdm.querySelectorAll('[data-act="pjeditcap"]').forEach(function(b){b.remove()});var hh=pdm.querySelector('.pjh');if(hh){hh.textContent='Murid Tahun 3';var nt=document.createElement('p');nt.style.cssText='color:var(--muted);font-size:13px;margin:4px 0';nt.textContent='Direkod sebagai ahli unit sahaja. Rekod PAJSK dan pencapaian bermula Tahun 4.';hh.after(nt)}}}
 }
 
 function pjCapForm(m,c){
@@ -1810,8 +1811,8 @@ function pjCapForm(m,c){
 
 function pjBulk(){
   var y=curYear();
-  openForm({title:'Tampal senarai murid',values:{tahun:['4','5','6'].indexOf(S.pjT)>=0?+S.pjT:4,senarai:''},
-   fields:[{k:'tahun',l:'Semua murid dalam senarai ini ialah',t:'select',o:[[4,'Tahun 4'],[5,'Tahun 5'],[6,'Tahun 6']],full:1},
+  openForm({title:'Tampal senarai murid',values:{tahun:['3','4','5','6'].indexOf(S.pjT)>=0?+S.pjT:4,senarai:''},
+   fields:[{k:'tahun',l:'Semua murid dalam senarai ini ialah',t:'select',o:[[3,'Tahun 3 (kokum sahaja)'],[4,'Tahun 4'],[5,'Tahun 5'],[6,'Tahun 6']],full:1},
     {k:'senarai',l:'Senarai murid (satu murid setiap baris; selepas nama boleh letak kelas dan jantina L atau P, dipisahkan koma atau tab). Nama yang sudah ada hanya dikemas kini jantinanya jika belum diisi.',t:'textarea',rows:9,full:1,ph:'Ali bin Abu, 4 Bestari, L\nSiti binti Ahmad, 4 Bestari, P'}],
    onSave:function(v){
      var lv=+v.tahun,mula=y-lv+1,have={};
@@ -1839,6 +1840,61 @@ function pjBulk(){
    }});
 }
 
+
+/* ---------- Sesi baharu: naik tahun dan salin unit ---------- */
+function naikKelas(k,mode){
+  k=String(k||'').trim();if(!k)return '';
+  if(mode==='kosong')return '';
+  if(mode==='sama')return k;
+  var m=k.match(/^(\s*)(\d)(.*)$/);
+  if(!m)return k;
+  var n=+m[2]+1;return n>6?k:m[1]+n+m[3];
+}
+function sesiInfo(){
+  var y=curYear(),p=y-1,I={naik:{4:0,5:0,6:0},t3:0,keluar:0,sudah:0,salin:0,tanpa:0,L:[]};
+  S.pajsk.forEach(function(m){
+    if(!(+m.mula>0))return;
+    var l=pjLevel(m,y),rp=pjRec(m,p),ry=pjRec(m,y);
+    if(pjLevel(m,p)===6){I.keluar++;return}
+    if(l<3||l>6)return;
+    var hasP=!!(rp.uni||rp.klb||rp.spt||rp.kelas),hasY=!!(ry.uni||ry.klb||ry.spt);
+    if(l===3)I.t3++;
+    if(hasY){I.sudah++;return}
+    if(hasP){I.salin++;if(l>=4)I.naik[l]++;I.L.push(m)}else I.tanpa++;
+  });
+  return I;
+}
+function sesiForm(){
+  if(S.ro){roBlock();return}
+  var y=curYear(),p=y-1,I=sesiInfo();
+  var h='<div class="mh"><div><h2>Sesi baharu '+esc(y)+'</h2><small style="color:var(--muted)">Daripada rekod '+esc(p)+'</small></div><button type="button" class="mx" data-act="close" aria-label="Tutup">×</button></div><div class="mb">'+
+   '<div style="grid-column:1/-1"><p style="font-size:13px;margin:0 0 8px">Tahun murid naik sendiri mengikut tahun paparan. Alat ini menyalin unit, kelab dan sukan daripada '+esc(p)+' ke '+esc(y)+' supaya anda tidak perlu isi satu per satu. Rekod '+esc(p)+' tidak diubah.</p>'+
+   '<div class="pjrow"><div><b>'+I.salin+' murid akan disalin</b><small>Tahun 4: '+I.naik[4]+' · Tahun 5: '+I.naik[5]+' · Tahun 6: '+I.naik[6]+'</small></div></div>'+
+   '<div class="pjrow"><div><b>'+I.keluar+' murid Tahun 6 ('+esc(p)+') keluar</b><small>Tidak lagi dipaparkan, tetapi rekod mereka kekal tersimpan</small></div></div>'+
+   '<div class="pjrow"><div><b>'+I.sudah+' murid sudah ada rekod '+esc(y)+'</b><small>Dilangkau, tidak ditimpa</small></div></div>'+
+   '<div class="pjrow"><div><b>'+I.t3+' murid Tahun 3</b><small>Murid Tahun 3 baharu perlu ditambah di halaman PAJSK (Tampal senarai murid, pilih Tahun 3)</small></div></div></div>'+
+   '<label>Kelas<select name="kelas"><option value="naik">Naikkan nombor (4 Bestari jadi 5 Bestari)</option><option value="sama">Salin sama</option><option value="kosong">Kosongkan, isi kemudian</option></select></label>'+
+   '<label>Unit, kelab dan sukan<select name="unit"><option value="ya">Salin daripada '+esc(p)+'</option><option value="tidak">Jangan salin</option></select></label>'+
+   '<label>Jawatan dalam unit<select name="jaw"><option value="tidak">Kosongkan (lantik semula)</option><option value="ya">Salin jawatan juga</option></select></label></div>'+
+   '<div class="mf"><button type="button" class="btn" data-act="close">Batal</button><button class="btn pri" type="submit"'+(I.salin?'':' disabled')+'>Mulakan sesi '+esc(y)+'</button></div>';
+  openModal('<form id="sesiForm">'+h+'</form>');
+}
+function sesiSave(f){
+  var y=curYear(),p=y-1,I=sesiInfo(),km=f.elements.kelas.value,un=f.elements.unit.value==='ya',jw=f.elements.jaw.value==='ya';
+  if(!I.L.length){toast('Tiada murid untuk disalin');return}
+  var rows=I.L.map(function(m){
+    var rp=pjRec(m,p),ry=pjRec(m,y),rekod=Object.assign({},m.rekod||{}),cur=Object.assign({},ry);
+    ['uni','klb','spt'].forEach(function(k){var F=PJ_FLD[k];if(un){cur[F[0]]=rp[F[0]]||'';cur[F[1]]=jw?(rp[F[1]]||''):''}});
+    cur.kelas=naikKelas(rp.kelas,km);cur.capai=pjCap(ry);rekod[y]=cur;
+    return {id:m.id,data:{nama:m.nama,mula:m.mula,rekod:rekod,jantina:m.jantina||''}};
+  });
+  var chunks=[];for(var i=0;i<rows.length;i+=100)chunks.push(rows.slice(i,i+100));
+  var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.textContent='Menyimpan...'}
+  chunks.reduce(function(pr,c){return pr.then(function(){return putMany('pajsk',c)})},Promise.resolve())
+   .then(function(){closeModal();toast('Sesi '+y+' dimulakan: '+rows.length+' murid disalin')})
+   .catch(function(){toast('Gagal menyimpan. Semak sambungan dan cuba lagi')});
+}
+
 /* ---------- Ahli Unit: senarai ahli, jawatankuasa dan carta ---------- */
 var AU_GRP=[['Pengerusi','Ketua'],['Naib Pengerusi','Penolong Ketua','Naib Ketua'],['Kapten'],['Naib Kapten'],['Setiausaha'],['Penolong Setiausaha'],['Bendahari']];
 var AU_SLOT={uni:[0,1,4,6],klb:[0,1,4,6],spt:[2,3,4,6]};
@@ -1849,7 +1905,7 @@ function auN(x){return String(x||'').trim().toLowerCase()}
 function auUtamaIdx(j){return auGi(j)}
 function auMem(kat,unit){
   var y=curYear(),f=PJ_FLD[kat],k=auN(unit);
-  return pjList().filter(function(m){return auN(pjRec(m,y)[f[0]])===k}).map(function(m){var r=pjRec(m,y);return {m:m,lv:pjLevel(m,y),kelas:String(r.kelas||''),j:String(r[f[1]]||'').trim()}});
+  return pjList(3).filter(function(m){return auN(pjRec(m,y)[f[0]])===k}).map(function(m){var r=pjRec(m,y);return {m:m,lv:pjLevel(m,y),kelas:String(r.kelas||''),j:String(r[f[1]]||'').trim()}});
 }
 function auSplit(L){
   var ut=[],ajk=[],ahli=[];
@@ -1864,13 +1920,13 @@ function auGuru(kat,unit){
   return out;
 }
 function auUnits(kat){
-  var y=curYear(),G=pjGroup(pjList(),kat,y),seen={};
+  var y=curYear(),G=pjGroup(pjList(3),kat,y),seen={};
   G.forEach(function(g){seen[auN(g.n)]=1});
   S.guru.forEach(function(g){peranOf(g).forEach(function(r){if(r.kat===kat&&!seen[auN(r.nama)]){seen[auN(r.nama)]=1;G.push({n:r.nama,c:0})}})});
   return G.sort(function(a,b){return b.c-a.c||a.n.localeCompare(b.n)});
 }
 function auStat(L){
-  var o={t:L.length,y:{4:0,5:0,6:0},L:0,P:0,x:0};
+  var o={t:L.length,y:{3:0,4:0,5:0,6:0},L:0,P:0,x:0};
   L.forEach(function(x){o.y[x.lv]=(o.y[x.lv]||0)+1;var j=x.m.jantina;if(j==='L')o.L++;else if(j==='P')o.P++;else o.x++});
   return o;
 }
@@ -1901,28 +1957,29 @@ function auCarta(kat,unit){
 }
 function vAhli(){
   var y=curYear();
-  var head='<div class="pagehead"><div><h1>Ahli Unit</h1><p>Senarai ahli dan jawatankuasa murid Tahun 4 hingga 6 mengikut unit beruniform, kelab dan sukan, tahun '+esc(y)+'</p></div></div>';
+  var head='<div class="pagehead"><div><h1>Ahli Unit</h1><p>Senarai ahli dan jawatankuasa murid Tahun 3 hingga 6 mengikut unit beruniform, kelab dan sukan, tahun '+esc(y)+'</p></div></div>';
   if(S.pajskOff)return head+'<div class="card empty"><h3>Apps Script perlu dikemas kini</h3><p>Data murid datang daripada PAJSK. Tampal Code.gs versi baharu dan Deploy versi baharu.</p></div>';
-  var all=pjList();
-  if(!all.length)return head+'<div class="card empty"><h3>Belum ada murid</h3><p>Masukkan murid Tahun 4 hingga 6 di halaman PAJSK, dan isi unit beruniform, kelab dan sukan mereka. Senarai ahli akan dijana di sini secara automatik.</p><div class="btns"><button class="btn pri" data-act="nav" data-p="pajsk">Pergi ke PAJSK</button></div></div>';
+  var all=pjList(3);
+  if(!all.length)return head+'<div class="card empty"><h3>Belum ada murid</h3><p>Masukkan murid Tahun 3 hingga 6 di halaman PAJSK, dan isi unit beruniform, kelab dan sukan mereka. Senarai ahli akan dijana di sini secara automatik.</p><div class="btns"><button class="btn pri" data-act="nav" data-p="pajsk">Pergi ke PAJSK</button></div></div>';
   var kat=S.auK,units=auUnits(kat),cur=null;
   units.forEach(function(u){if(auN(u.n)===auN(S.auN))cur=u});
   var st=auStat(all.map(function(m){return {m:m,lv:pjLevel(m,y)}}));
   var tile=function(col,ci,ic,n,l,sub){return '<div class="stat" style="--c:var(--'+col+');--ci:var(--'+ci+')"><div class="ic">'+svg(ic)+'</div><div><b>'+n+'</b><span>'+l+'</span><small>'+sub+'</small></div></div>'};
   var noUnit=all.filter(function(m){var r=pjRec(m,y);return !(r.uni&&r.klb&&r.spt)}).length;
-  var out=head+'<section class="pstats">'+
-   tile('violet','violet-ink',NAVICON.warga,st.t,'Murid Tahun 4-6','Tahun 4: '+st.y[4]+' · Tahun 5: '+st.y[5]+' · Tahun 6: '+st.y[6])+
+  var si=S.ro?null:sesiInfo(),sb=si&&si.salin?'<div class="note sugg" style="margin-bottom:12px"><span>Sesi '+esc(y)+': <b>'+si.salin+'</b> murid belum ada unit tahun ini tetapi ada rekod '+esc(y-1)+'.</span><button class="btn pri" data-act="sesi">Mulakan sesi baharu</button></div>':'';
+  var out=head+sb+'<section class="pstats">'+
+   tile('violet','violet-ink',NAVICON.warga,st.t,'Murid Tahun 3-6','T3: '+st.y[3]+' · T4: '+st.y[4]+' · T5: '+st.y[5]+' · T6: '+st.y[6])+
    tile('blue','blue-ink','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',st.L+' L / '+st.P+' P','Lelaki / perempuan',st.x?st.x+' murid belum diisi jantina':'Semua murid sudah diisi')+
    tile('amber','amber-ink','<path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',noUnit,'Rekod belum lengkap','Belum ada unit beruniform, kelab atau sukan')+
    '</section>';
   out+='<div class="filters">'+AU_KAT.map(function(k){return '<button class="fchip" data-act="auk" data-v="'+k[0]+'" aria-pressed="'+(kat===k[0])+'">'+esc(k[1])+'</button>'}).join('')+'</div>';
   // ringkasan bilangan ahli
   var mx=Math.max.apply(null,units.map(function(u){return u.c}).concat([1]));
-  var cols=['var(--violet)','var(--pink)','var(--amber)'];
+  var cols=['var(--green)','var(--violet)','var(--pink)','var(--amber)'];
   out+='<div class="card"><h3>Bilangan ahli '+esc(auKatNama(kat).toLowerCase())+'</h3>'+
-   '<div class="hbleg" style="margin:6px 0 4px">'+[4,5,6].map(function(n,i){return '<span><i style="background:'+cols[i]+'"></i>Tahun '+n+'</span>'}).join('')+'</div>'+
+   '<div class="hbleg" style="margin:6px 0 4px">'+[3,4,5,6].map(function(n,i){return '<span><i style="background:'+cols[i]+'"></i>Tahun '+n+'</span>'}).join('')+'</div>'+
    (units.length?'<div class="aurows">'+units.map(function(u){var s2=auStat(auMem(kat,u.n));
-     return '<button class="aur" data-act="aun" data-v="'+esc(u.n)+'" aria-pressed="'+(cur&&auN(cur.n)===auN(u.n))+'"><span class="nm">'+esc(u.n)+'</span><span class="n">'+u.c+'</span><span class="stk" style="width:'+(u.c*100/mx).toFixed(1)+'%">'+[4,5,6].map(function(n,i){return s2.y[n]?'<i style="flex:'+s2.y[n]+';background:'+cols[i]+'" title="Tahun '+n+': '+s2.y[n]+'"></i>':''}).join('')+'</span><small>T4 '+s2.y[4]+' · T5 '+s2.y[5]+' · T6 '+s2.y[6]+(s2.t?' · '+s2.L+' L / '+s2.P+' P'+(s2.x?' ('+s2.x+' belum diisi)':''):'')+'</small></button>'}).join('')+'</div>':'<p style="color:var(--muted);font-size:13px;margin-top:8px">Belum ada murid dengan '+esc(auKatNama(kat).toLowerCase())+' diisi.</p>')+
+     return '<button class="aur" data-act="aun" data-v="'+esc(u.n)+'" aria-pressed="'+(cur&&auN(cur.n)===auN(u.n))+'"><span class="nm">'+esc(u.n)+'</span><span class="n">'+u.c+'</span><span class="stk" style="width:'+(u.c*100/mx).toFixed(1)+'%">'+[3,4,5,6].map(function(n,i){return s2.y[n]?'<i style="flex:'+s2.y[n]+';background:'+cols[i]+'" title="Tahun '+n+': '+s2.y[n]+'"></i>':''}).join('')+'</span><small>T3 '+s2.y[3]+' · T4 '+s2.y[4]+' · T5 '+s2.y[5]+' · T6 '+s2.y[6]+(s2.t?' · '+s2.L+' L / '+s2.P+' P'+(s2.x?' ('+s2.x+' belum diisi)':''):'')+'</small></button>'}).join('')+'</div>':'<p style="color:var(--muted);font-size:13px;margin-top:8px">Belum ada murid dengan '+esc(auKatNama(kat).toLowerCase())+' diisi.</p>')+
    '</div>';
   if(!cur){return out+'<div class="card empty" style="margin-top:14px"><h3>Pilih satu unit</h3><p>Tekan nama unit di atas untuk melihat senarai ahli dan jawatankuasanya.</p></div>'}
   var L=auMem(kat,cur.n),tf=S.auT,Lf=L.filter(function(x){return tf==='semua'||String(x.lv)===tf}),P=auSplit(Lf),G=auGuru(kat,cur.n);
@@ -1931,7 +1988,7 @@ function vAhli(){
   out+='<div class="card" style="margin-top:14px"><div class="hr" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h2 style="margin:0">'+esc(cur.n)+'</h2><small style="color:var(--muted)">'+esc(auKatNama(kat))+' · '+L.length+' murid</small></div>'+
    '<div class="btns"><button class="btn pri" data-act="auprint">'+svg('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'Cetak carta</button><button class="btn" data-act="auprintall">Cetak semua unit</button><button class="btn" data-act="aucopy">Salin teks</button><button class="btn" data-act="aucsv">CSV</button></div></div>'+
    '<p style="margin-top:10px;font-size:13px"><b>Guru penasihat:</b> '+(G.length?esc(auNamaGuru(G)):'<span class="miss">Belum ditetapkan di Warga Kokum</span>')+'</p>'+
-   '<div class="filters" style="margin-top:10px">'+[['semua','Semua tahun'],['4','Tahun 4'],['5','Tahun 5'],['6','Tahun 6']].map(function(c){return '<button class="fchip" data-act="aut" data-v="'+c[0]+'" aria-pressed="'+(tf===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>';
+   '<div class="filters" style="margin-top:10px">'+[['semua','Semua tahun'],['3','Tahun 3'],['4','Tahun 4'],['5','Tahun 5'],['6','Tahun 6']].map(function(c){return '<button class="fchip" data-act="aut" data-v="'+c[0]+'" aria-pressed="'+(tf===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>';
   if(!Lf.length)return out+'<p style="color:var(--muted);margin-top:10px">Tiada murid dalam unit ini bagi pilihan tahun tersebut.</p></div>';
   out+='<h3 style="margin-top:14px">Jawatankuasa utama</h3>'+(P.ut.length?tbl(P.ut,true):'<p style="color:var(--muted);font-size:13px">Belum ada jawatan utama (Ketua/Pengerusi/Setiausaha/Bendahari). Isi jawatan dalam PAJSK.</p>')+
    (P.ajk.length?'<h3 style="margin-top:14px">AJK</h3>'+tbl(P.ajk,true):'')+
@@ -2207,6 +2264,7 @@ function vTetapan(){
    '<label for="c5">Kumpulan cuti sekolah<select id="c5" name="kumpulan"><option value="B"'+(kumpulan()==='B'?' selected':'')+'>Kumpulan B (termasuk Sabah)</option><option value="A"'+(kumpulan()==='A'?' selected':'')+'>Kumpulan A (Kedah, Kelantan, Terengganu)</option></select></label>'+
    '<label for="c6" class="full">Cuti terbina 2027 (cuti umum, cuti negeri dan cuti penggal)<select id="c6" name="cutiBina"><option value="hidup"'+(String(c.cutiBina)!=='mati'?' selected':'')+'>Hidup: papar dan beri amaran bertindih</option><option value="mati"'+(String(c.cutiBina)==='mati'?' selected':'')+'>Mati: guna senarai sendiri sahaja</option></select></label></div>'+
    '<div class="btns" style="margin-top:14px"><button class="btn pri" type="submit">Simpan tetapan</button></div></form>'+
+  (S.ro?'':'<div class="card" style="max-width:640px;margin-top:14px"><h3>Sesi baharu</h3><p style="color:var(--muted);font-size:13px;margin-bottom:10px">Pada awal tahun, pilih tahun baharu di penjuru atas, kemudian tekan butang ini untuk menyalin unit, kelab dan sukan murid daripada tahun lalu. Tahun murid naik sendiri. Murid Tahun 6 keluar dengan rekod kekal.</p><div class="btns"><button class="btn pri" data-act="sesi">Sesi baharu '+esc(curYear())+'</button></div></div>')+
   '<div class="card" style="max-width:640px;margin-top:14px"><h3>Peringatan e-mel kepada guru</h3>'+
    '<p style="color:var(--muted);font-size:13px;margin-bottom:8px">Setiap pagi sistem menghantar e-mel peringatan kepada semua guru yang ada e-mel, <b>2 hari sebelum</b> program bermula, lengkap dengan tarikh, tempat, PIC dan guru pengiring. Penerima tidak nampak e-mel satu sama lain.</p>'+
    '<p style="color:var(--muted);font-size:13px"><b>'+S.guru.filter(function(g){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(g.emel||'').trim())}).length+'</b> daripada '+S.guru.length+' guru sudah ada e-mel. Hidupkan penjadual sekali dalam Apps Script dengan menjalankan <code>ujiPeringatan</code>, kemudian <code>pasangPeringatan</code>.</p></div>'+
@@ -2301,6 +2359,7 @@ document.addEventListener('click',function(e){
   else if(a==='newguru')guruForm();
   else if(a==='editguru')guruForm(S.guru.filter(function(g){return g.id===id})[0]);
   else if(a==='seed')seed();
+  else if(a==='sesi')sesiForm();
   else if(a==='pjnew')pjForm();
   else if(a==='pjbulk')pjBulk();
   else if(a==='pjmass')pjPick('tambah');
@@ -2401,6 +2460,7 @@ document.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,v={};
   if(f.id==='frm'){new FormData(f).forEach(function(x,k){v[k]=typeof x==='string'?x.trim():x});if(S.form)S.form.onSave(v)}
   else if(f.id==='pmForm')pmSave(f);
+  else if(f.id==='sesiForm')sesiSave(f);
   else if(f.id==='namaForm'){var nv=f.elements.nama.value.trim();if(!nv)return;try{localStorage.setItem('kokum.nama',nv)}catch(x){}closeModal();toast('Nama disimpan');if(S.page==='tetapan')render()}
   else if(f.id==='kodForm'){var kv=f.elements.kod.value.trim();try{localStorage.setItem(KEY,kv)}catch(x){}closeModal();load()}
   else if(f.id==='cutiForm'){
