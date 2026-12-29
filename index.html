@@ -411,6 +411,35 @@ tr:last-child td{border-bottom:0}
 .pjrow .btn{padding:5px 10px;font-size:12px;flex:none}
 .pjrow>div{min-width:0;overflow-wrap:anywhere}
 .pjh{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.hadir{margin-bottom:18px}
+.hadir .hwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.hadir .hring{width:128px;height:128px;flex:none;color:var(--fg)}
+.hadir .hbars{flex:1;min-width:220px;display:grid;gap:9px}
+.hadir .hdr{display:grid;grid-template-columns:84px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13.5px}
+.hadir .hbar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;min-width:0}
+.hadir .hbar i{display:block;height:100%;border-radius:99px}
+.hadir .hdr b{text-align:right}
+.hadir .hsub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.hadir .hlow{color:var(--amber-ink)}
+@media (max-width:520px){.hadir .hwrap{justify-content:center}.hadir .hbars{min-width:100%}.hadir h3 .hint{display:none}}
+@media (max-width:600px){
+ .mtab,.mtab tbody,.mtab tr,.mtab td{display:block;width:100%}
+ .mtab thead{display:none}
+ .mtab tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:var(--surface-2)}
+ .mtab td{white-space:normal!important;min-width:0!important;padding:5px 0!important;border:0!important;text-align:right;overflow:hidden}
+ .mtab td::before{content:attr(data-l);float:left;color:var(--muted);font-size:12px;font-weight:600;margin-right:12px}
+ .mtab td:first-child{font-size:15px;text-align:left}
+ .mtab td:first-child::before,.mtab td:not([data-l])::before{display:none}
+ .mtab td:empty{display:none}
+ .pjname,.link{min-height:40px;display:inline-flex;align-items:center}
+ .mx{width:40px;height:40px}
+ .fchip{min-height:38px}
+ .khn{min-height:46px}
+ .khseg button{min-height:42px}
+ .gi .x{width:32px;height:32px}
+ #khList{max-height:none}
+ .btns .btn{min-height:42px}
+}
 .khrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:10px}
 .khrow[hidden]{display:none}
 .khrow.abs{background:color-mix(in srgb,var(--danger) 9%,var(--surface))}
@@ -1099,6 +1128,25 @@ function emptyProgs(){
 }
 
 /* ---------- views ---------- */
+
+function kadHadir(){
+  if(S.pajskOff||S.perjOff||S.hide.indexOf('pajsk')>=0)return '';
+  var L=khYear(),y=curYear();
+  var avgOf=function(a){return a.length?Math.round(a.reduce(function(t,x){return t+khPct(x)},0)/a.length*10)/10:null};
+  var all=avgOf(L),menunggu=L.filter(function(x){return x.aktiviti&&!x.semak}).length;
+  var cats=[['uni','Beruniform','var(--violet)'],['klb','Kelab','var(--pink)'],['spt','Sukan','var(--amber)']].map(function(c){var l=L.filter(function(x){return x.kat===c[0]});return {n:c[1],c:c[2],a:avgOf(l),k:l.length}});
+  var R=42,C=2*Math.PI*R,p=all===null?0:Math.min(100,all);
+  var ring='<svg class="hring" viewBox="0 0 100 100" role="img" aria-label="Purata kehadiran '+(all===null?'belum ada':all+' peratus')+'"><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="10"/>'+(all===null?'':'<circle cx="50" cy="50" r="'+R+'" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(C*p/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/>')+'<text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">'+(all===null?'-':all+'%')+'</text><text x="50" y="66" text-anchor="middle" font-size="8" fill="var(--muted)">hadir</text></svg>';
+  var low=[];['uni','klb','spt'].forEach(function(k){auUnits(k).filter(function(u){return u.c>0}).forEach(function(u){var st=khUnitStat(k,u.n);if(st.n&&st.avg<80)low.push({n:u.n,a:st.avg})})});
+  low.sort(function(a,b){return a.a-b.a});
+  return '<section class="card hadir"><h3><i>'+svg('<path d="M9 4h6l1 2h3v15H5V6h3zM9 14l2 2 4-4"/>')+'</i>Kehadiran Perjumpaan<span class="hint">Tahun '+esc(y)+'</span></h3>'+
+   (L.length?'<div class="hwrap">'+ring+'<div class="hbars">'+cats.map(function(c){return '<div class="hdr"><span>'+c.n+'</span><div class="hbar"><i style="width:'+(c.a===null?0:Math.min(100,c.a))+'%;background:'+c.c+'"></i></div><b>'+(c.a===null?'-':c.a+'%')+'</b></div>'}).join('')+
+     '<p class="hsub">'+L.length+' perjumpaan direkod'+(menunggu?' · '+menunggu+' laporan menunggu pengesahan':'')+'</p>'+
+     (low.length?'<p class="hsub hlow">Perlu perhatian (bawah 80%): '+low.slice(0,3).map(function(u){return '<b>'+esc(u.n)+'</b> '+u.a+'%'}).join(', ')+'</p>':'')+'</div></div>':
+     '<p class="hsub" style="margin:10px 0">Belum ada perjumpaan direkod pada tahun ini. Rekod kehadiran selepas setiap perjumpaan unit.</p>')+
+   '<button class="link" data-act="nav" data-p="kehadiran" style="margin-top:8px">'+(L.length?'Lihat semua perjumpaan →':'Rekod perjumpaan pertama →')+'</button></section>';
+}
+
 function vUtama(){
   var P=yearProgs(),c=S.config;fixSel();
   var cnt=function(s){return P.filter(function(p){return p.status===s}).length};
@@ -1124,7 +1172,7 @@ function vUtama(){
    '<div class="card chart c-trend"><h3><i>'+svg('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'</i>Trend Program Bulanan<span class="hint">Bilangan program, '+esc(curYear())+'</span></h3>'+colChart(months,MON,{label:'Program setiap bulan',hl:nowM,unit:'program',colors:PAL,w:cw,h:ch})+'</div>'+
    '<div class="card c-status"><h3><i>'+svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>')+'</i>Status Program</h3><div class="donut">'+donut(parts,P.length)+'<div class="legend">'+parts.map(function(p){return '<div><i style="background:'+p.c+'"></i><span>'+p.l+'<br><b>'+p.v+'</b> <small style="color:var(--muted)">('+pct(p.v)+'%)</small></span></div>'}).join('')+'</div></div></div>'+
    '<div class="card c-unit"><h3><i>'+svg('<path d="M4 6h10M4 12h16M4 18h7"/>')+'</i>Program Mengikut Unit<span class="hint">'+P.length+' program</span></h3>'+(P.length?hBars(unitRows):'<p class="muted" style="color:var(--muted);padding:20px 0">Belum ada program pada tahun ini.</p>')+'</div>'+
-   '<div class="card chart c-pen"><h3><i>'+svg(NAVICON.warga)+'</i>Penyertaan Mengikut Tahun<span class="hint">'+murid+' murid</span></h3>'+colChart(PN.t,['Tahun 1','Tahun 2','Tahun 3','Tahun 4','Tahun 5','Tahun 6'],{label:'Murid setiap tahun',unit:'murid',colors:PAL,w:cw,h:ch})+'</div></section>'+
+   '<div class="card chart c-pen"><h3><i>'+svg(NAVICON.warga)+'</i>Penyertaan Mengikut Tahun<span class="hint">'+murid+' murid</span></h3>'+colChart(PN.t,['Tahun 1','Tahun 2','Tahun 3','Tahun 4','Tahun 5','Tahun 6'],{label:'Murid setiap tahun',unit:'murid',colors:PAL,w:cw,h:ch})+'</div></section>'+kadHadir()+
   '<section class="work"><div><div class="sechead"><h2>Program Terkini</h2><button class="link" data-act="nav" data-p="program">Lihat Semua →</button></div>'+
    (list.length?'<div class="grid3">'+list.map(card).join('')+'</div>':emptyProgs())+'</div>'+
    '<div><div class="sechead"><h2>Maklumat Program</h2></div>'+(S.programs.length?detail(byId(S.sel)):'<div class="card empty"><p>Maklumat program akan dipaparkan di sini.</p></div>')+'</div></section>'+galeri();
@@ -1928,7 +1976,7 @@ function khDraw(){
   openModal('<form id="khForm"><div class="mh"><h2>'+(F.id?'Sunting kehadiran':'Rekod perjumpaan')+'</h2><button type="button" class="mx" data-act="close" aria-label="Tutup">×</button></div><div class="mb">'+
    '<div class="filters" style="grid-column:1/-1;margin:0" role="group" aria-label="Kategori">'+chip('uni','Beruniform')+chip('klb','Kelab')+chip('spt','Sukan')+'</div>'+
    '<label class="full">Unit<select name="unit" id="khUnit">'+(units.length||F.unit?units.map(function(u){return '<option value="'+esc(u.n)+'"'+(auN(u.n)===auN(F.unit)?' selected':'')+'>'+esc(u.n)+' ('+u.c+' murid)</option>'}).join('')+(F.unit&&!hasU?'<option value="'+esc(F.unit)+'" selected>'+esc(F.unit)+'</option>':''):'<option value="">Belum ada unit berahli</option>')+'</select></label>'+
-   '<label>Tarikh<input type="date" name="tarikh" required value="'+esc(F.tarikh)+'"></label><label>Tempat<input name="tempat" maxlength="120" value="'+esc(F.tempat)+'"></label>'+
+   '<label>Tarikh<input type="date" name="tarikh" required value="'+esc(F.tarikh)+'"></label><label>Tempat<input type="text" name="tempat" maxlength="120" value="'+esc(F.tempat)+'"></label>'+
    '<label>Masa mula<input type="time" name="mm" value="'+esc(F.mm)+'"></label><label>Masa tamat<input type="time" name="mt" value="'+esc(F.mt)+'"></label>'+
    '<div style="grid-column:1/-1"><h3 style="margin:6px 0 2px">Siapa tidak hadir?</h3><p style="color:var(--muted);font-size:13px;margin:0 0 8px">Semua murid sudah ditanda hadir. Tekan nama yang tidak hadir sahaja, kemudian pilih Tidak hadir, Bersebab atau Wakil.</p>'+
    (mem.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><input id="khq" type="search" class="pjsearch" placeholder="Cari nama" aria-label="Cari nama murid" style="flex:1;min-width:140px"><select id="khKls" aria-label="Tapis kelas" class="inline"><option value="*">Semua kelas</option>'+ks.map(function(k){return '<option value="'+esc(k[0])+'">'+esc(k[1])+'</option>'}).join('')+'</select></div>'+
@@ -2511,7 +2559,13 @@ function render(){
   chrome();
   var ready=S.loaded.p&&S.loaded.g&&S.loaded.c;
   $('#view').innerHTML=S.err?'<div class="card empty"><h3>Tidak dapat memuatkan data</h3><p>'+esc(S.err)+'</p><div class="btns"><button class="btn pri" data-act="reload">Cuba lagi</button><button class="btn" data-act="kod">Tukar kod akses</button></div></div>':(ready?VIEWS[S.page]():'<div class="card empty"><p>Memuatkan data…</p></div>');
-  hydrate();
+  hydrate();mobTables();
+}
+function mobTables(){
+  document.querySelectorAll('table.mtab').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim()});
+    t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(hs[i])c.setAttribute('data-l',hs[i])})});
+  });
 }
 
 /* ---------- forms ---------- */
